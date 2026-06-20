@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDZ Smart System | L'Écosystème Éducatif Sur Mesure</title>
+<meta name="description" content="Logiciel éducatif sur-mesure sculpté autour des méthodes de votre établissement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS & RESET
+   ============================================================ */
+:root {
+  --white:      #FFFFFF;
+  --bg:         #F7F8FA;
+  --ink:        #0B1424;
+  --text-2:     #455070;
+  --text-3:     #8E95A9;
+  --brand:      #0B7A6F;
+  --brand-l:    #12A898;
+  --brand-bg:   rgba(11,122,111,0.09);
+  --dark:       #09111E;
+  --border:     rgba(11,20,36,0.1);
+  --border-l:   rgba(11,20,36,0.05);
+  --amber:      #C97610;
+
+  --max-w:      1200px;
+  --px:         clamp(20px, 5vw, 64px);
+  --section-v:  clamp(80px, 10vw, 120px);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', sans-serif; color: var(--text-2); background: var(--bg); overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--px); }
+
+/* Typography Helpers */
+.section-eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--brand); margin-bottom: 16px; }
+.section-title { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; margin-bottom: 24px; }
+.section-desc { font-size: 16px; line-height: 1.75; color: var(--text-2); max-width: 620px; }
+
+/* Buttons */
+.btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--brand); color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; padding: 16px 34px; border-radius: 10px; transition: all .2s; }
+.btn-primary:hover { background: var(--brand-l); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(11,122,111,.25); }
+.btn-ghost { display: inline-flex; align-items: center; gap: 10px; background: var(--white); color: var(--ink); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; padding: 16px 28px; border-radius: 10px; border: 1.5px solid var(--border); transition: all .2s; }
+.btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+/* ============================================================
+   NAVIGATION & HEADER SOCIALS
+   ============================================================ */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,.93); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-l); }
+.nav__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.nav__brand { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); }
+.nav__mark { width: 36px; height: 36px; background: var(--brand); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 800; }
+.nav__links { display: flex; gap: 36px; align-items: center; }
+.nav__links a { font-size: 14px; font-weight: 500; color: var(--text-2); transition: color .2s; }
+.nav__links a:hover { color: var(--ink); }
+
+.nav__socials { display: flex; gap: 16px; align-items: center; border-left: 1px solid var(--border-l); padding-left: 24px; margin-left: 12px; }
+.nav__socials a { color: var(--text-3); transition: color .2s; display: flex; align-items: center; justify-content: center; }
+.nav__socials a:hover { color: var(--brand); }
+.nav__socials svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 960px) { 
+  .nav__links { display: none; } 
+  .nav__socials { display: none; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero { padding: 152px 0 100px; background: var(--white); overflow: hidden; }
+.hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 800; line-height: 1.07; margin-bottom: 28px; }
+.hero h1 em { font-style: normal; color: var(--brand); }
+.hero__sub { font-size: 17px; line-height: 1.72; max-width: 510px; margin-bottom: 48px; }
+.hero__actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero__diagram { display: flex; justify-content: center; align-items: center; }
+.diagram-svg { width: 100%; max-width: 520px; height: auto; overflow: visible; }
+
+@keyframes travel { from { stroke-dashoffset: 190; } to { stroke-dashoffset: -10; } }
+.conn-travel { stroke-dasharray: 10 170; animation: travel 3s linear infinite; }
+.conn-travel.d1 { animation-delay: 0s; } .conn-travel.d2 { animation-delay: 0.6s; }
+.conn-travel.d3 { animation-delay: 1.2s; } .conn-travel.d4 { animation-delay: 1.8s; }
+.conn-travel.d5 { animation-delay: 2.4s; }
+
+@keyframes pulse-out { 0% { transform: scale(1); opacity: .45; } 100% { transform: scale(1.4); opacity: 0; } }
+.d-pulse { transform-box: fill-box; transform-origin: center; animation: pulse-out 2.6s ease-out infinite; }
+.d-pulse-2 { transform-box: fill-box; transform-origin: center; animation: pulse-out 2.6s ease-out infinite; animation-delay: 1.3s; }
+
+@keyframes node-ring-breathe { 0%, 100% { transform: scale(1); opacity: 0; } 50% { transform: scale(1.15); opacity: 0.25; } }
+.d-node-ring { transform-box: fill-box; transform-origin: center; animation: node-ring-breathe 3.5s ease-in-out infinite; }
+.b1 { animation-delay: 0s; } .b2 { animation-delay: .7s; } .b3 { animation-delay: 1.4s; } .b4 { animation-delay: 2.1s; } .b5 { animation-delay: 2.8s; }
+
+@media (max-width: 860px) { .hero__grid { grid-template-columns: 1fr; } .hero__diagram { order: -1; } }
+
+/* ============================================================
+   VIDEO MODAL
+   ============================================================ */
+.video-modal { position: fixed; inset: 0; background: rgba(9,17,30,0.9); z-index: 999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; padding: 20px; }
+.video-modal.active { opacity: 1; pointer-events: all; }
+.video-container { width: 100%; max-width: 800px; background: #000; border-radius: 12px; overflow: hidden; position: relative; aspect-ratio: 16/9; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.video-close { position: absolute; top: -40px; right: 0; color: #fff; font-size: 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+
+/* ============================================================
+   VISION
+   ============================================================ */
+.vision { padding: var(--section-v) 0; background: var(--bg); }
+.vision__grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+.vision__accent { width: 44px; height: 3px; background: var(--brand); border-radius: 2px; margin-bottom: 28px; }
+.vision__quote { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1.42; border-left: 3px solid var(--brand); padding-left: 22px; margin-bottom: 28px; }
+.vision__text p { font-size: 16px; line-height: 1.8; margin-bottom: 22px; }
+@media (max-width: 860px) { .vision__grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* ============================================================
+   HARDWARE (Fixed Horizontal Layout)
+   ============================================================ */
+.hardware { padding: var(--section-v) 0; background: var(--white); }
+.hardware__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+.hw-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.hw-card { background: var(--bg); border: 1.5px solid var(--border-l); border-radius: 12px; padding: 24px; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.hw-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(11, 122, 111, 0.12); border-color: var(--brand); }
+.hw-icon { width: 40px; height: 40px; background: var(--brand-bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--brand); margin-bottom: 16px; transition: background 0.3s ease, color 0.3s; }
+.hw-card:hover .hw-icon { background: var(--brand); color: #fff; }
+.hw-card h3 { font-size: 16px; margin-bottom: 10px; }
+.hw-card p { font-size: 14px; line-height: 1.65; color: var(--text-2); }
+
+/* Fixed Horizontal Layout for Dimensions */
+.dims-container { 
+  background: var(--bg); border-radius: 16px; padding: 40px; border: 1px solid var(--border-l); 
+  display: flex; flex-direction: row; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: center; height: 100%; 
+}
+.dim-item { display: flex; flex-direction: column; align-items: center; gap: 12px; width: auto; }
+.dim-screen { background: var(--ink); border-radius: 4px; position: relative; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #fff; letter-spacing: 0.5px; }
+.dim-line { width: 100%; height: 1px; background: var(--text-3); position: relative; }
+.dim-line::before, .dim-line::after { content: ''; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--text-3); }
+.dim-line::before { left: 0; } .dim-line::after { right: 0; }
+.dim-label { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--ink); text-align: center; }
+
+@media (max-width: 900px) { .hardware__grid { grid-template-columns: 1fr; } }
+@media (max-width: 500px) { .hw-features { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   SOFTWARE MODULES (SVG Clipping & Sequential Animations)
+   ============================================================ */
+.modules { padding: var(--section-v) 0; background: var(--dark); color: #fff; }
+.modules .section-title { color: #fff; margin-bottom: 60px; }
+.mod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.mod-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 24px; transition: background 0.3s; }
+.mod-card:hover { background: rgba(255,255,255,0.04); }
+.mod-text h3 { color: #fff; font-size: 22px; margin-bottom: 14px; }
+.mod-text p { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.6); margin-bottom: 16px; }
+
+/* SVG UI Mockup Container */
+.mockup-window { background: #0E1624; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); width: 100%; aspect-ratio: 16/9; display: flex; flex-direction: column; }
+.mockup-header { height: 20px; background: rgba(255,255,255,0.05); display: flex; align-items: center; gap: 6px; padding: 0 12px; flex-shrink: 0; }
+.mockup-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+.mockup-body { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; background: #09111E; }
+
+/* Mod 1: Admin Chart Animation */
+@keyframes bar-grow { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+.chart-bar { transform-origin: bottom; animation: bar-grow 4s ease-in-out infinite; }
+.cb-1 { animation-delay: 0s; } .cb-2 { animation-delay: 0.5s; } .cb-3 { animation-delay: 1s; } .cb-4 { animation-delay: 1.5s; }
+
+/* Mod 2: Teacher Cascading Checkmarks */
+@keyframes seq-top {
+  0%, 10%   { stroke-dashoffset: 20; opacity: 0; }
+  20%, 80%  { stroke-dashoffset: 0; opacity: 1; }
+  90%, 100% { stroke-dashoffset: 20; opacity: 0; }
+}
+@keyframes seq-mid {
+  0%, 25%   { stroke-dashoffset: 20; opacity: 0; }
+  35%, 65%  { stroke-dashoffset: 0; opacity: 1; }
+  75%, 100% { stroke-dashoffset: 20; opacity: 0; }
+}
+@keyframes seq-bot {
+  0%, 40%   { stroke-dashoffset: 20; opacity: 0; }
+  45%, 55%  { stroke-dashoffset: 0; opacity: 1; }
+  60%, 100% { stroke-dashoffset: 20; opacity: 0; }
+}
+.gc-1 { stroke-dasharray: 20; animation: seq-top 6s infinite ease-in-out; }
+.gc-2 { stroke-dasharray: 20; animation: seq-mid 6s infinite ease-in-out; }
+.gc-3 { stroke-dasharray: 20; animation: seq-bot 6s infinite ease-in-out; }
+
+/* Mod 3: Parents Secure Link Bridge Flow */
+@keyframes bridge-flow { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+.bridge-line { stroke-dasharray: 6 6; animation: bridge-flow 2s linear infinite; }
+
+/* Mod 4: 3D Cube */
+.scene-3d { perspective: 600px; width: 80px; height: 80px; }
+.cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: spin-cube 12s infinite linear; }
+@keyframes spin-cube { 0% { transform: rotateX(0deg) rotateY(0deg); } 100% { transform: rotateX(360deg) rotateY(360deg); } }
+.cube-face { position: absolute; width: 80px; height: 80px; border: 2px solid var(--brand-l); background: rgba(11,122,111,0.15); }
+.cube-face.front  { transform: rotateY(  0deg) translateZ(40px); }
+.cube-face.right  { transform: rotateY( 90deg) translateZ(40px); }
+.cube-face.back   { transform: rotateY(180deg) translateZ(40px); }
+.cube-face.left   { transform: rotateY(-90deg) translateZ(40px); }
+.cube-face.top    { transform: rotateX( 90deg) translateZ(40px); }
+.cube-face.bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+@media (max-width: 860px) { .mod-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   METHODOLOGY (Clean Gradient Pulse behind rings)
+   ============================================================ */
+.process { padding: var(--section-v) 0; background: var(--bg); text-align: center; }
+.process .section-desc { margin: 0 auto 60px; }
+.process__steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; max-width: 1000px; margin: 0 auto; }
+
+/* Straight CSS Track & Pulse */
+.process__line-track { position: absolute; top: 28px; left: 12.5%; right: 12.5%; height: 2px; background: var(--border-l); z-index: 0; overflow: hidden; }
+.process__line-flow { position: absolute; top: 0; left: 0; height: 100%; width: 30%; background: linear-gradient(90deg, transparent, var(--brand), transparent); animation: flow-line 3s infinite linear; }
+@keyframes flow-line { 0% { left: -30%; } 100% { left: 100%; } }
+
+/* Step Elements (Opaque backgrounds to hide track) */
+.p-step { position: relative; z-index: 1; padding: 0 16px; }
+.p-step__dot { width: 64px; height: 64px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 24px; position: relative; color: var(--brand); z-index: 2; gap: 2px; }
+.p-step__dot svg { width: 20px; height: 20px; }
+.p-step__num { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; color: var(--brand); line-height: 1; letter-spacing: 0; }
+.p-step__title { font-size: 18px; margin-bottom: 10px; }
+.p-step__desc { font-size: 14px; line-height: 1.65; color: var(--text-2); }
+
+@media (max-width: 760px) { 
+  .process__steps { grid-template-columns: 1fr; gap: 40px; } 
+  .process__line-track { display: none; } 
+}
+
+/* ============================================================
+   CONTACT WIZARD & SOCIALS (Functional WhatsApp)
+   ============================================================ */
+.contact { padding: var(--section-v) 0; background: var(--white); }
+.contact__header { text-align: center; margin-bottom: 40px; }
+.cta-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: stretch; }
+
+/* Wizard Styles (Compact) */
+.wizard { background: var(--bg); border: 1px solid var(--border-l); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; }
+.wiz-progress { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+.wiz-prog-item { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; }
+.wiz-prog-item.is-active { color: var(--brand); }
+.prog-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--white); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; transition: all .2s; }
+.wiz-prog-item.is-active .prog-dot { background: var(--brand); border-color: var(--brand); color: #fff; }
+.prog-connector { flex: 1; height: 1px; background: var(--border-l); }
+
+.wiz-step { display: none; }
+.wiz-step.is-active { display: block; animation: fadeSlide .3s ease forwards; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+
+.wiz-question { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 18px; }
+.wiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 24px; }
+.wiz-option { background: var(--white); border: 1.5px solid var(--border-l); border-radius: 10px; padding: 16px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 12px; transition: all .2s; }
+.wiz-option:hover, .wiz-option.selected { border-color: var(--brand); background: var(--brand-bg); }
+.wiz-option-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--bg); display: flex; align-items: center; justify-content: center; color: var(--brand); flex-shrink: 0; }
+.wiz-option-icon svg { width: 18px; height: 18px; }
+.wiz-option-label { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+
+.wiz-nav { display: flex; justify-content: space-between; align-items: center; }
+.btn-back { font-size: 13px; font-weight: 600; color: var(--text-3); transition: color .2s; }
+.btn-back:hover { color: var(--ink); }
+
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.input-field { display: flex; flex-direction: column; gap: 6px; }
+.input-field label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-2); }
+.input-field input { padding: 12px 14px; border: 1.5px solid var(--border-l); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 13px; outline: none; transition: border-color .2s; }
+.input-field input:focus { border-color: var(--brand); }
+
+/* Socials & Trust Side */
+.cta-side { background: var(--ink); border-radius: 16px; padding: 32px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+.cta-side h3 { font-size: 22px; font-family: 'Space Grotesk', sans-serif; margin-bottom: 14px; }
+.cta-side p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.65; margin-bottom: 24px; }
+.social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 32px; }
+.social-link { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #fff; transition: background .2s; }
+.social-link:hover { background: rgba(255,255,255,0.1); }
+
+/* Functional WhatsApp Anchor */
+.trust-box { display: flex; align-items: center; gap: 12px; background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.2); padding: 16px; border-radius: 10px; transition: transform .2s ease, background .2s ease; cursor: pointer; }
+.trust-box:hover { background: rgba(37,211,102,0.18); transform: translateY(-3px); }
+.trust-icon { width: 36px; height: 36px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0;}
+
+@media (max-width: 860px) { 
+  .cta-container { grid-template-columns: 1fr; }
+  .wiz-options, .input-grid { grid-template-columns: 1fr; }
+  .wiz-prog-item span { display: none; }
+}
+
+/* ============================================================
+   EXPANDED FOOTER
+   ============================================================ */
+.footer { background: var(--dark); padding: 60px 0; border-top: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); font-size: 14px; }
+.footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.footer__brand p { line-height: 1.6; }
+.footer__contact h4, .footer__socials h4 { color: #fff; font-family: 'Space Grotesk', sans-serif; margin-bottom: 16px; font-size: 16px; }
+.footer__contact p { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.f-social-icons { display: flex; gap: 16px; }
+.f-social-icons a { color: rgba(255,255,255,0.5); transition: color .2s; display: flex; }
+.f-social-icons a:hover { color: #fff; }
+.f-social-icons svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 768px) { .footer__grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   SCROLL REVEAL ANIMATIONS
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#" class="nav__brand">
+      <img src="Logo.jpeg" alt="EDZ Logo" style="height: 36px; border-radius: 8px;">
+      <span>Smart System</span>
+    </a>
+    <div style="display: flex; align-items: center;">
+      <nav class="nav__links">
+        <a href="#vision">Vision</a>
+        <a href="#equipements">Équipements</a>
+        <a href="#logiciel">Logiciel</a>
+        <a href="#methode">Méthode</a>
+      </nav>
+      <div class="nav__socials">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <div class="section-eyebrow">Logiciel éducatif sur mesure</div>
+      <h1>Votre école est <em>unique</em>.<br>Son système doit l'être aussi.</h1>
+      <p class="hero__sub">Nous ne vendons pas un logiciel standard. Nous concevons le vôtre, sculpté autour de vos méthodes de gestion, vos flux internes et la culture propre à votre établissement.</p>
+      <div class="hero__actions">
+        <a href="#contact" class="btn-primary">Démarrer l'étude gratuite</a>
+        <button class="btn-ghost" onclick="openVideoModal('presentation1')">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Voir la Démo
+        </button>
+      </div>
+    </div>
+
+    <div class="hero__diagram">
+      <svg class="diagram-svg" viewBox="0 0 520 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="cGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#12A898"/><stop offset="100%" stop-color="#0B7A6F"/>
+          </radialGradient>
+        </defs>
+        <!-- Connection lines (static tracks) -->
+        <line x1="260" y1="245" x2="260" y2="82" stroke="rgba(11,122,111,.15)" stroke-width="1.5"/>
+        <line x1="260" y1="245" x2="415" y2="197" stroke="rgba(11,122,111,.15)" stroke-width="1.5"/>
+        <line x1="260" y1="245" x2="367" y2="393" stroke="rgba(11,122,111,.15)" stroke-width="1.5"/>
+        <line x1="260" y1="245" x2="153" y2="393" stroke="rgba(11,122,111,.15)" stroke-width="1.5"/>
+        <line x1="260" y1="245" x2="105" y2="197" stroke="rgba(11,122,111,.15)" stroke-width="1.5"/>
+
+        <!-- Connection lines (animated travel pulses) -->
+        <line class="conn-travel d1" x1="260" y1="245" x2="260" y2="82" stroke="#0B7A6F" stroke-width="2"/>
+        <line class="conn-travel d2" x1="260" y1="245" x2="415" y2="197" stroke="#0B7A6F" stroke-width="2"/>
+        <line class="conn-travel d3" x1="260" y1="245" x2="367" y2="393" stroke="#0B7A6F" stroke-width="2"/>
+        <line class="conn-travel d4" x1="260" y1="245" x2="153" y2="393" stroke="#0B7A6F" stroke-width="2"/>
+        <line class="conn-travel d5" x1="260" y1="245" x2="105" y2="197" stroke="#0B7A6F" stroke-width="2"/>
+
+        <!-- Center hub -->
+        <circle class="d-pulse" cx="260" cy="245" r="58" fill="none" stroke="rgba(11,122,111,.22)" stroke-width="1.5"/>
+        <circle class="d-pulse-2" cx="260" cy="245" r="58" fill="none" stroke="rgba(11,122,111,.16)" stroke-width="1"/>
+        <circle cx="260" cy="245" r="58" fill="url(#cGrad)"/>
+        <text x="260" y="240" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="16" fill="white">EDZ</text>
+        <text x="260" y="260" text-anchor="middle" font-family="Inter,sans-serif" font-weight="400" font-size="10.5" fill="rgba(255,255,255,.72)">SMART SYSTEM</text>
+
+        <!-- Node 1: Direction (top) — clean diamond/crown icon -->
+        <g>
+          <circle class="d-node-ring b1" cx="260" cy="82" r="40" fill="none" stroke="#0B7A6F" stroke-width="2"/>
+          <circle cx="260" cy="82" r="40" fill="white" stroke="rgba(11,122,111,.2)" stroke-width="1.5"/>
+          <g transform="translate(260,82)">
+            <polygon points="0,-12 14,-4 10,6 -10,6 -14,-4" stroke="#0B7A6F" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+            <line x1="-10" y1="6" x2="10" y2="6" stroke="#0B7A6F" stroke-width="1.6"/>
+          </g>
+          <text x="260" y="146" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Direction</text>
+        </g>
+
+        <!-- Node 2: Enseignants (top-right) — clean person icon -->
+        <g>
+          <circle class="d-node-ring b2" cx="415" cy="197" r="40" fill="none" stroke="#0B7A6F" stroke-width="2"/>
+          <circle cx="415" cy="197" r="40" fill="white" stroke="rgba(11,122,111,.2)" stroke-width="1.5"/>
+          <g transform="translate(415,197)">
+            <circle cx="0" cy="-8" r="6" stroke="#0B7A6F" stroke-width="1.6" fill="none"/>
+            <path d="M-10 10 C-10 2, 10 2, 10 10" stroke="#0B7A6F" stroke-width="1.6" fill="none"/>
+          </g>
+          <text x="415" y="261" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Enseignants</text>
+        </g>
+
+        <!-- Node 3: Élèves (bottom-right) — clean open book icon -->
+        <g>
+          <circle class="d-node-ring b3" cx="367" cy="393" r="40" fill="none" stroke="#0B7A6F" stroke-width="2"/>
+          <circle cx="367" cy="393" r="40" fill="white" stroke="rgba(11,122,111,.2)" stroke-width="1.5"/>
+          <g transform="translate(367,393)">
+            <path d="M0,-10 L-12,-6 L-12,10 L0,6 L12,10 L12,-6 Z" stroke="#0B7A6F" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+            <line x1="0" y1="-10" x2="0" y2="6" stroke="#0B7A6F" stroke-width="1.6"/>
+          </g>
+          <text x="367" y="457" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Élèves</text>
+        </g>
+
+        <!-- Node 4: Parents (bottom-left) — clean shield/heart icon -->
+        <g>
+          <circle class="d-node-ring b4" cx="153" cy="393" r="40" fill="none" stroke="#0B7A6F" stroke-width="2"/>
+          <circle cx="153" cy="393" r="40" fill="white" stroke="rgba(11,122,111,.2)" stroke-width="1.5"/>
+          <g transform="translate(153,393)">
+            <path d="M0,-12 C-6,-12 -12,-8 -12,-2 C-12,6 0,12 0,12 C0,12 12,6 12,-2 C12,-8 6,-12 0,-12Z" stroke="#0B7A6F" stroke-width="1.6" fill="none"/>
+          </g>
+          <text x="153" y="457" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Parents</text>
+        </g>
+
+        <!-- Node 5: Administration (top-left) — clean clipboard icon -->
+        <g>
+          <circle class="d-node-ring b5" cx="105" cy="197" r="40" fill="none" stroke="#0B7A6F" stroke-width="2"/>
+          <circle cx="105" cy="197" r="40" fill="white" stroke="rgba(11,122,111,.2)" stroke-width="1.5"/>
+          <g transform="translate(105,197)">
+            <rect x="-8" y="-10" width="16" height="22" rx="2" stroke="#0B7A6F" stroke-width="1.6" fill="none"/>
+            <rect x="-4" y="-13" width="8" height="5" rx="1" stroke="#0B7A6F" stroke-width="1.4" fill="white"/>
+            <line x1="-4" y1="0" x2="4" y2="0" stroke="#0B7A6F" stroke-width="1.2"/>
+            <line x1="-4" y1="4" x2="4" y2="4" stroke="#0B7A6F" stroke-width="1.2"/>
+            <line x1="-4" y1="8" x2="2" y2="8" stroke="#0B7A6F" stroke-width="1.2"/>
+          </g>
+          <text x="105" y="261" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Administration</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="video-modal" id="vidModal">
+  <div class="video-container">
+    <div class="video-close" onclick="closeVideoModal()">Fermer <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
+    <div class="video-placeholder" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;">
+      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round" style="margin-bottom:16px"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      <p style="color: rgba(255,255,255,0.6)">Lecteur Vidéo Placeholder</p>
+    </div>
+  </div>
+</div>
+
+<section class="vision" id="vision">
+  <div class="container vision__grid">
+    <div class="reveal">
+      <div class="section-eyebrow">Notre philosophie</div>
+      <h2 class="section-title">Chaque école est unique.<br>Son logiciel doit l'être aussi.</h2>
+    </div>
+    <div class="reveal reveal-d2">
+      <div class="vision__accent"></div>
+      <div class="vision__quote">Le logiciel doit s'adapter à l'école, jamais l'inverse.</div>
+      <div class="vision__text">
+        <p>Votre établissement possède ses méthodes de gestion, ses habitudes administratives, sa culture pédagogique. Imposer une plateforme standardisée revient à nier cette singularité.</p>
+        <p>EDZ Smart System prend le chemin inverse. Nous cartographions vos processus et concevons un système qui parle le langage exact de vos équipes. Le résultat : un outil adopté sans friction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hardware" id="equipements">
+  <div class="container">
+    <div class="reveal" style="text-align: center;">
+      <div class="section-eyebrow">Équipements interactifs</div>
+      <h2 class="section-title" style="margin-bottom: 60px;">Des écrans à la bonne échelle.</h2>
+    </div>
+    
+    <div class="hardware__grid">
+      <div class="hw-features">
+        <div class="hw-card reveal">
+          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"></path></svg></div>
+          <h3>Tailles sur mesure</h3>
+          <p>Du petit atelier à l'amphithéâtre, chaque écran est dimensionné pour s'intégrer parfaitement à la taille et à la configuration de votre espace pédagogique.</p>
+        </div>
+        <div class="hw-card reveal reveal-d1">
+          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg></div>
+          <h3>Flexibilité totale</h3>
+          <p>Nos écrans sont livrés sans système d'exploitation imposé, ce qui vous garantit une liberté totale de mise à jour et élimine toute obsolescence logicielle.</p>
+        </div>
+        <div class="hw-card reveal reveal-d2">
+          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Protection renforcée</h3>
+          <p>Conçus pour résister aux chocs, aux projections et à l'usure quotidienne. Ces écrans sont taillés pour les exigences de la vie scolaire.</p>
+        </div>
+        <div class="hw-card reveal reveal-d3">
+          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <h3>Pose & maintenance</h3>
+          <p>Installation millimétrée par nos techniciens et maintenance réactive assurées par nos experts pour garantir un fonctionnement sans interruption.</p>
+        </div>
+      </div>
+
+      <div class="dims-container reveal reveal-d2">
+        <p style="width: 100%; text-align: center; font-size: 14px; color: var(--text-3); margin-bottom: 12px; font-weight: 500;">Des formats adaptés à toutes vos salles.</p>
+        <div class="dim-item">
+          <div class="dim-screen" style="width: 112px; height: 63px; font-size: 13px;">EDZ</div>
+          <div class="dim-line"></div>
+          <div class="dim-label">49"</div>
+        </div>
+        <div class="dim-item">
+          <div class="dim-screen" style="width: 128px; height: 72px; font-size: 15px;">EDZ</div>
+          <div class="dim-line"></div>
+          <div class="dim-label">55"</div>
+        </div>
+        <div class="dim-item">
+          <div class="dim-screen" style="width: 144px; height: 81px; font-size: 17px;">EDZ</div>
+          <div class="dim-line"></div>
+          <div class="dim-label">65"</div>
+        </div>
+        <div class="dim-item">
+          <div class="dim-screen" style="width: 176px; height: 99px; font-size: 21px;">EDZ</div>
+          <div class="dim-line"></div>
+          <div class="dim-label">75"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="modules" id="logiciel">
+  <div class="container">
+    <div class="reveal" style="text-align: center;">
+      <div class="section-eyebrow" style="color: var(--brand-l);">Logiciel sur mesure</div>
+      <h2 class="section-title">Quatre espaces. Codés pour vous.</h2>
+    </div>
+    
+    <div class="mod-grid">
+      <div class="mod-card reveal">
+        <div class="mod-text">
+          <h3>Direction & Admin</h3>
+          <p>Un ERP sculpté sur vos processus. Centralisez l'administration : tableaux de bord alignés sur vos KPIs et facturation.</p>
+        </div>
+        <div class="mockup-window">
+          <div class="mockup-header"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+          <div class="mockup-body">
+            <svg viewBox="0 0 200 100" fill="none" style="width:100%; height:100%;">
+              <defs>
+                <clipPath id="chart-clip"><rect x="70" y="30" width="100" height="40" rx="2"/></clipPath>
+              </defs>
+              <rect x="20" y="20" width="160" height="60" rx="4" fill="rgba(255,255,255,0.03)" />
+              <rect x="30" y="30" width="30" height="40" rx="2" fill="rgba(11,122,111,0.2)" stroke="#0B7A6F"/>
+              <rect x="70" y="30" width="100" height="40" rx="2" fill="rgba(255,255,255,0.05)"/>
+              
+              <g clip-path="url(#chart-clip)">
+                <rect class="chart-bar cb-1" x="80" y="45" width="12" height="20" rx="2" fill="#0B7A6F"/>
+                <rect class="chart-bar cb-2" x="100" y="35" width="12" height="30" rx="2" fill="#12A898"/>
+                <rect class="chart-bar cb-3" x="120" y="50" width="12" height="15" rx="2" fill="#0B7A6F"/>
+                <rect class="chart-bar cb-4" x="140" y="30" width="12" height="35" rx="2" fill="#12A898"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod-card reveal reveal-d1">
+        <div class="mod-text">
+          <h3>Espace Enseignants</h3>
+          <p>Cahier de texte numérique, évaluations et suivi adaptés aux grilles méthodologiques de chaque enseignant.</p>
+        </div>
+        <div class="mockup-window">
+          <div class="mockup-header"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+          <div class="mockup-body">
+            <svg viewBox="0 0 200 100" fill="none" style="width:100%; height:100%;">
+              <rect x="30" y="20" width="140" height="60" rx="4" fill="rgba(255,255,255,0.03)" />
+              <rect x="45" y="35" width="90" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+              <rect x="45" y="50" width="70" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+              <rect x="45" y="65" width="80" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+              
+              <path class="grade-check gc-1" d="M145 33 l 4 4 l 8 -8" stroke="#12A898" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path class="grade-check gc-2" d="M145 48 l 4 4 l 8 -8" stroke="#12A898" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path class="grade-check gc-3" d="M145 63 l 4 4 l 8 -8" stroke="#12A898" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod-card reveal reveal-d2">
+        <div class="mod-text">
+          <h3>Élèves & Parents</h3>
+          <p>Un pont de confiance sécurisé. Portail parent transparent pour le suivi et la communication fluide avec l'école.</p>
+        </div>
+        <div class="mockup-window">
+          <div class="mockup-header"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+          <div class="mockup-body">
+            <svg viewBox="0 0 200 100" fill="none" style="width:100%; height:100%;">
+              <circle cx="50" cy="40" r="10" fill="rgba(11,122,111,0.2)" stroke="#0B7A6F" stroke-width="2"/>
+              <path d="M 30 80 C 30 60, 70 60, 70 80" fill="rgba(11,122,111,0.1)" stroke="#0B7A6F" stroke-width="2"/>
+              
+              <circle cx="150" cy="50" r="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              <path d="M 135 80 C 135 65, 165 65, 165 80" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              
+              <path class="bridge-line" d="M 65 65 Q 100 50 138 65" fill="none" stroke="#12A898" stroke-width="2" stroke-linecap="round" filter="drop-shadow(0 0 3px rgba(18,168,152,0.6))"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="mod-card reveal reveal-d3">
+        <div class="mod-text">
+          <h3>Immersion & Labos</h3>
+          <p>Contenus interactifs, présentations 3D et laboratoires virtuels pour un apprentissage expérientiel sans risque.</p>
+        </div>
+        <div class="mockup-window">
+          <div class="mockup-header"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+          <div class="mockup-body">
+            <div class="scene-3d">
+              <div class="cube">
+                <div class="cube-face front"></div><div class="cube-face back"></div>
+                <div class="cube-face right"></div><div class="cube-face left"></div>
+                <div class="cube-face top"></div><div class="cube-face bottom"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="process" id="methode">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Notre méthode</div>
+      <h2 class="section-title">Un partenariat, pas une installation.</h2>
+      <p class="section-desc">Nous co-construisons votre système, à votre rythme, selon vos exigences.</p>
+    </div>
+    
+    <div class="process__steps">
+      <div class="process__line-track">
+        <div class="process__line-flow"></div>
+      </div>
+      
+      <div class="p-step reveal">
+        <div class="p-step__dot">
+          <span class="p-step__num">01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </div>
+        <h4 class="p-step__title">Immersion</h4>
+        <p class="p-step__desc">Étude de vos méthodes et culture.</p>
+      </div>
+      <div class="p-step reveal reveal-d1">
+        <div class="p-step__dot">
+          <span class="p-step__num">02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"></circle><circle cx="15" cy="15" r="6"></circle></svg>
+        </div>
+        <h4 class="p-step__title">Co-design</h4>
+        <p class="p-step__desc">Ateliers de validation de l'interface.</p>
+      </div>
+      <div class="p-step reveal reveal-d2">
+        <div class="p-step__dot">
+          <span class="p-step__num">03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 9-9 9 9 0 0 1-9 9z"></path><path d="M9 15v-3"></path></svg>
+        </div>
+        <h4 class="p-step__title">Déploiement</h4>
+        <p class="p-step__desc">Installation et formation guidée.</p>
+      </div>
+      <div class="p-step reveal reveal-d3">
+        <div class="p-step__dot">
+          <span class="p-step__num">04</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        </div>
+        <h4 class="p-step__title">Évolution</h4>
+        <p class="p-step__desc">Écoute permanente pour grandir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact__header reveal">
+      <div class="section-eyebrow">Étude personnalisée gratuite</div>
+      <h2 class="section-title">Commençons par votre école.</h2>
+    </div>
+
+    <div class="cta-container">
+      
+      <div class="wizard">
+        <div class="wiz-progress" id="wizProgress">
+          <div class="wiz-prog-item is-active" data-step="1"><div class="prog-dot">1</div><span>Type</span></div>
+          <div class="prog-connector" id="ln12"></div>
+          <div class="wiz-prog-item" data-step="2"><div class="prog-dot">2</div><span>Taille</span></div>
+          <div class="prog-connector" id="ln23"></div>
+          <div class="wiz-prog-item" data-step="3"><div class="prog-dot">3</div><span>Défi</span></div>
+          <div class="prog-connector" id="ln34"></div>
+          <div class="wiz-prog-item" data-step="4"><div class="prog-dot">4</div><span>Contact</span></div>
+        </div>
+
+        <div class="wiz-step is-active" data-step="1">
+          <div class="wiz-question">Type d'établissement ?</div>
+          <div class="wiz-options">
+            <div class="wiz-option" onclick="pickOption(1,'type','Primaire',true,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
+              <div><div class="wiz-option-label">École Primaire</div></div>
+            </div>
+            <div class="wiz-option" onclick="pickOption(1,'type','Lycée',true,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path></svg></div>
+              <div><div class="wiz-option-label">Collège / Lycée</div></div>
+            </div>
+            <div class="wiz-option" onclick="pickOption(1,'type','Crèche',true,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path></svg></div>
+              <div><div class="wiz-option-label">Crèche / Présco</div></div>
+            </div>
+            <div class="wiz-option" onclick="pickOption(1,'type','Formation',true,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+              <div><div class="wiz-option-label">Centre Formation</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wiz-step" data-step="2">
+          <div class="wiz-question">Taille de l'établissement ?</div>
+          <div class="wiz-options">
+            <div class="wiz-option" onclick="pickOption(2,'size','S',true,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle></svg></div>
+              <div><div class="wiz-option-label">< 100 élèves</div></div>
+            </div>
+            <div class="wiz-option" onclick="pickOption(2,'size','M',true,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+              <div><div class="wiz-option-label">100 à 300</div></div>
+            </div>
+            <div class="wiz-option" onclick="pickOption(2,'size','L',true,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></div>
+              <div><div class="wiz-option-label">300 à 600</div></div>
+            </div>
+            <div class="wiz-option" onclick="pickOption(2,'size','XL',true,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+              <div><div class="wiz-option-label">> 600 élèves</div></div>
+            </div>
+          </div>
+          <div class="wiz-nav"><button class="btn-back" onclick="goStep(1)">← Retour</button></div>
+        </div>
+
+        <div class="wiz-step" data-step="3">
+          <div class="wiz-question">Votre défi principal ?</div>
+          <div class="wiz-options">
+            <div class="wiz-option" onclick="pickOption(3,'challenge','Admin',false,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+              <div><div class="wiz-option-label">Gestion Admin</div></div>
+            </div>
+            <div class="wiz-option" onclick="pickOption(3,'challenge','Parents',false,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
+              <div><div class="wiz-option-label">Lien Parents</div></div>
+            </div>
+            <div class="wiz-option" onclick="pickOption(3,'challenge','Pedago',false,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path></svg></div>
+              <div><div class="wiz-option-label">Pédagogie</div></div>
+            </div>
+            <div class="wiz-option" onclick="pickOption(3,'challenge','All',false,this)">
+              <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+              <div><div class="wiz-option-label">Centralisation</div></div>
+            </div>
+          </div>
+          <div class="wiz-nav">
+            <button class="btn-back" onclick="goStep(2)">← Retour</button>
+            <button class="btn-primary" onclick="tryStep4()" style="padding: 10px 20px;">Continuer</button>
+          </div>
+        </div>
+
+        <div class="wiz-step" data-step="4">
+          <div class="wiz-question" style="margin-bottom: 24px;">Vos Coordonnées</div>
+          <div class="input-grid">
+            <div class="input-field"><label>Nom complet</label><input type="text" id="f-name" required placeholder="Karim B."></div>
+            <div class="input-field"><label>Établissement</label><input type="text" id="f-school" required placeholder="École..."></div>
+            <div class="input-field"><label>Téléphone</label><input type="tel" id="f-phone" required placeholder="0550 XX XX"></div>
+            <div class="input-field"><label>Ville</label><input type="text" id="f-city" required placeholder="Biskra"></div>
+          </div>
+          <div class="wiz-nav">
+            <button class="btn-back" onclick="goStep(3)">← Retour</button>
+            <button class="btn-primary" onclick="submitWizard(event)" id="submitBtn">Lancer l'étude</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-side">
+        <div>
+          <h3>Rejoignez la communauté</h3>
+          <p>Suivez le déploiement et découvrez le quotidien des écoles qui nous font déjà confiance.</p>
+          <div class="social-grid">
+            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg> Facebook</a>
+            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg> Instagram</a>
+            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77 0 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 000 12.68 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.53V6.76a4.85 4.85 0 01-1-.07z"/></svg> TikTok</a>
+            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn</a>
+          </div>
+        </div>
+        
+        <a href="https://wa.me/213550000000" target="_blank" class="trust-box" style="text-decoration: none; color: inherit;">
+          <div class="trust-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+          <div><strong style="display:block; font-size: 14px; margin-bottom: 2px;">Échange immédiat ?</strong><span style="font-size: 13px; color: rgba(255,255,255,0.7);">Discutez avec nous sur WhatsApp.</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    
+    <div class="footer__brand">
+      <div class="nav__brand" style="color: #fff; margin-bottom: 16px;">
+        <img src="Logo.jpeg" alt="EDZ Logo" style="height: 36px; border-radius: 8px;">
+        <span>Smart System</span>
+      </div>
+      <p>&copy; 2026 EDZ Smart System.<br>L'exception éducative sur mesure.</p>
+    </div>
+
+    <div class="footer__contact">
+      <h4>Contactez-nous</h4>
+      <p>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        Alger, Algérie
+      </p>
+      <p>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        +213 550 00 00 00
+      </p>
+      <p>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        contact@edz.dz
+      </p>
+    </div>
+
+    <div class="footer__socials">
+      <h4>Suivez-nous</h4>
+      <div class="f-social-icons">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+// Video Modal Logic
+function openVideoModal(vidId) { document.getElementById('vidModal').classList.add('active'); }
+function closeVideoModal() { document.getElementById('vidModal').classList.remove('active'); }
+
+// Compact Wizard Logic
+const wizData = {};
+
+function goStep(step) {
+  document.querySelectorAll('.wiz-step').forEach(s => s.classList.remove('is-active'));
+  document.querySelector(`.wiz-step[data-step="${step}"]`)?.classList.add('is-active');
+
+  document.querySelectorAll('.wiz-prog-item').forEach(pi => {
+    const ps = parseInt(pi.dataset.step);
+    pi.classList.remove('is-active', 'is-done');
+    if (ps === step) pi.classList.add('is-active');
+    if (ps < step) pi.classList.add('is-done');
+  });
+
+  ['ln12', 'ln23', 'ln34'].forEach((id, i) => {
+    document.getElementById(id)?.style.setProperty('background', step > i+1 ? 'var(--brand)' : 'var(--border-l)');
+  });
+}
+
+function pickOption(step, key, value, autoAdvance, btn) {
+  wizData[key] = value;
+  btn.closest('.wiz-options').querySelectorAll('.wiz-option').forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+  if (autoAdvance) setTimeout(() => goStep(step + 1), 200);
+}
+
+function tryStep4() {
+  if (!wizData.challenge) return alert("Veuillez sélectionner un défi avant de continuer.");
+  goStep(4);
+}
+
+function submitWizard(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.style.backgroundColor = '#25D366';
+  btn.textContent = '✓ Demande envoyée';
+  btn.disabled = true;
+}
+
+// Scroll Reveal via IntersectionObserver
+document.addEventListener('DOMContentLoaded', () => {
+  const revealEls = document.querySelectorAll('.reveal');
+  if (!revealEls.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+});
+</script>
+</body>
+</html>
