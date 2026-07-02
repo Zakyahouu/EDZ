@@ -1,13 +1,11 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
+<!DOCTYPE html><html lang="fr"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EDZ Smart System | L'Écosystème Éducatif Sur Mesure</title>
 <meta name="description" content="Logiciel éducatif sur-mesure sculpté autour des méthodes de votre établissement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    DESIGN TOKENS & RESET
@@ -62,6 +60,11 @@ ul { list-style: none; }
 .nav__links a { font-size: 14px; font-weight: 500; color: var(--text-2); transition: color .2s; }
 .nav__links a:hover { color: var(--ink); }
 
+.nav__lang { display: flex; gap: 12px; font-size: 13px; font-weight: 700; margin-left: 24px; padding-left: 24px; border-left: 1px solid var(--border-l); align-items: center; }
+.nav__lang a { color: var(--text-3); transition: color .2s; }
+.nav__lang a:hover { color: var(--brand); }
+.nav__lang a.active { color: var(--brand-orange); }
+
 .nav__socials { display: flex; gap: 16px; align-items: center; border-left: 1px solid var(--border-l); padding-left: 24px; margin-left: 12px; }
 .nav__socials a { color: var(--text-3); transition: color .2s; display: flex; align-items: center; justify-content: center; }
 .nav__socials a:hover { color: var(--brand); }
@@ -76,7 +79,7 @@ ul { list-style: none; }
    HERO
    ============================================================ */
 .hero { padding: 152px 0 100px; background: var(--white); overflow: hidden; }
-.hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hero__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
 .hero h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 800; line-height: 1.07; margin-bottom: 28px; }
 .hero h1 em { font-style: normal; color: var(--brand-orange); }
 .hero__sub { font-size: 17px; line-height: 1.72; max-width: 510px; margin-bottom: 48px; }
@@ -100,13 +103,7 @@ ul { list-style: none; }
 
 @media (max-width: 860px) { .hero__grid { grid-template-columns: 1fr; } .hero__diagram { order: -1; } }
 
-/* ============================================================
-   VIDEO MODAL
-   ============================================================ */
-.video-modal { position: fixed; inset: 0; background: rgba(9,17,30,0.9); z-index: 999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; padding: 20px; }
-.video-modal.active { opacity: 1; pointer-events: all; }
-.video-container { width: 100%; max-width: 800px; background: #000; border-radius: 12px; overflow: hidden; position: relative; aspect-ratio: 16/9; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-.video-close { position: absolute; top: -40px; right: 0; color: #fff; font-size: 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+
 
 /* ============================================================
    VISION
@@ -206,6 +203,21 @@ ul { list-style: none; }
 .cube-face.bottom { transform: rotateX(-90deg) translateZ(40px); }
 
 @media (max-width: 860px) { .mod-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   PROOF SECTION
+   ============================================================ */
+.preuve { border-top: 1px solid var(--border-l); }
+.proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+@media (max-width: 760px) { .proof-grid { grid-template-columns: 1fr; } }
+.proof-card { background: var(--white); border: 1px solid var(--border-l); border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden; box-shadow: 0 4px 20px rgba(9,17,30,0.03); transition: transform 0.3s, box-shadow 0.3s; }
+.proof-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(9,17,30,0.06); }
+.proof-logo { height: 38px; display: flex; align-items: center; gap: 12px; }
+.proof-logo img { height: 100%; width: auto; object-fit: contain; }
+.logo-text { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: var(--ink); letter-spacing: -.02em; }
+.proof-card p { color: var(--text-2); font-size: 14.5px; line-height: 1.6; position: relative; z-index: 1; margin: 0; }
+.proof-link { display: inline-flex; align-items: center; gap: 8px; color: var(--brand-orange); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; transition: opacity .2s; }
+.proof-link:hover { opacity: 0.8; }
 
 /* ============================================================
    METHODOLOGY (Clean Gradient Pulse behind rings)
@@ -321,20 +333,25 @@ ul { list-style: none; }
   <div class="container nav__inner">
     <a href="#" class="nav__brand">
       <img src="Logo.jpeg" alt="EDZ Logo" style="height: 36px; border-radius: 8px;">
-      <span>Smart System</span>
+      <span>EducationDZ Smart Systems</span>
     </a>
     <div style="display: flex; align-items: center;">
       <nav class="nav__links">
-        <a href="#vision">Vision</a>
-        <a href="#equipements">Équipements</a>
-        <a href="#logiciel">Logiciel</a>
-        <a href="#methode">Méthode</a>
+        <a href="#vision" data-i18n="nav.vision">Vision</a>
+        <a href="#equipements" data-i18n="nav.equipements">Équipements</a>
+        <a href="#logiciel" data-i18n="nav.logiciel">Logiciel</a>
+        <a href="#methode" data-i18n="nav.methode">Méthode</a>
       </nav>
+      <div class="nav__lang">
+        <a href="#" class="active">FR</a>
+        <a href="#">EN</a>
+        <a href="#">عربي</a>
+      </div>
       <div class="nav__socials">
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        <a href="https://www.facebook.com/share/1BFgDXeeWR/?mibextid=wwXIfr" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg></a>
+        <a href="https://www.instagram.com/edz.smart.system?igsh=MWkzdm54dWFneHh2aQ%3D%3D&amp;utm_source=qr" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
+        <a href="https://wa.me/213795544483" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
       </div>
     </div>
   </div>
@@ -344,115 +361,21 @@ ul { list-style: none; }
   <div class="container hero__grid">
     <div>
       <div class="section-eyebrow">Logiciel éducatif sur mesure</div>
-      <h1>Votre école est <em>unique</em>.<br>Son système doit l'être aussi.</h1>
-      <p class="hero__sub">Nous ne vendons pas un logiciel standard. Nous concevons le vôtre, sculpté autour de vos méthodes de gestion, vos flux internes et la culture propre à votre établissement.</p>
+      <h1 data-i18n="Education driven <br><em>at your fingertips.</em>">Votre école est <em>unique</em>.<br>Son système doit l'être aussi.</h1>
+      <p class="hero__sub" data-i18n="A custom educational ecosystem, sculpted around your school's methods, from the principal's office to the classroom.">Nous ne vendons pas un logiciel standard. Nous concevons le vôtre, sculpté autour de vos méthodes de gestion, vos flux internes et la culture propre à votre établissement.</p>
       <div class="hero__actions">
-        <a href="#contact" class="btn-primary">Démarrer l'étude gratuite</a>
-        <button class="btn-ghost" onclick="openVideoModal('presentation1')">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-          Voir la Démo
-        </button>
+        <a href="#contact" class="btn-primary" data-i18n="Start free study <svg viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;><path d=&quot;M5 12h14M12 5l7 7-7 7&quot;/></svg>">Démarrer l'étude gratuite</a>
+        <a href="#logiciel" class="btn-ghost" data-i18n="Explore hardware">
+          Découvrir les modules
+        </a>
       </div>
     </div>
 
-    <div class="hero__diagram">
-      <svg class="diagram-svg" viewBox="0 0 520 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="cGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#EA580C"/>
-          </radialGradient>
-        </defs>
-        <!-- Connection lines (static tracks) -->
-        <line x1="260" y1="245" x2="260" y2="82" stroke="rgba(249,115,22,.15)" stroke-width="1.5"/>
-        <line x1="260" y1="245" x2="415" y2="197" stroke="rgba(249,115,22,.15)" stroke-width="1.5"/>
-        <line x1="260" y1="245" x2="367" y2="393" stroke="rgba(249,115,22,.15)" stroke-width="1.5"/>
-        <line x1="260" y1="245" x2="153" y2="393" stroke="rgba(249,115,22,.15)" stroke-width="1.5"/>
-        <line x1="260" y1="245" x2="105" y2="197" stroke="rgba(249,115,22,.15)" stroke-width="1.5"/>
-
-        <!-- Connection lines (animated travel pulses) -->
-        <line class="conn-travel d1" x1="260" y1="245" x2="260" y2="82" stroke="#F97316" stroke-width="2"/>
-        <line class="conn-travel d2" x1="260" y1="245" x2="415" y2="197" stroke="#F97316" stroke-width="2"/>
-        <line class="conn-travel d3" x1="260" y1="245" x2="367" y2="393" stroke="#F97316" stroke-width="2"/>
-        <line class="conn-travel d4" x1="260" y1="245" x2="153" y2="393" stroke="#F97316" stroke-width="2"/>
-        <line class="conn-travel d5" x1="260" y1="245" x2="105" y2="197" stroke="#F97316" stroke-width="2"/>
-
-        <!-- Center hub -->
-        <circle class="d-pulse" cx="260" cy="245" r="58" fill="none" stroke="rgba(249,115,22,.22)" stroke-width="1.5"/>
-        <circle class="d-pulse-2" cx="260" cy="245" r="58" fill="none" stroke="rgba(249,115,22,.16)" stroke-width="1"/>
-        <circle cx="260" cy="245" r="58" fill="url(#cGrad)"/>
-        <text x="260" y="240" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="16" fill="white">EDZ</text>
-        <text x="260" y="260" text-anchor="middle" font-family="Inter,sans-serif" font-weight="400" font-size="10.5" fill="rgba(255,255,255,.72)">SMART SYSTEM</text>
-
-        <!-- Node 1: Direction (top) — clean diamond/crown icon -->
-        <g>
-          <circle class="d-node-ring b1" cx="260" cy="82" r="40" fill="none" stroke="#F97316" stroke-width="2"/>
-          <circle cx="260" cy="82" r="40" fill="white" stroke="rgba(249,115,22,.2)" stroke-width="1.5"/>
-          <g transform="translate(260,82)">
-            <polygon points="0,-12 14,-4 10,6 -10,6 -14,-4" stroke="#F97316" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
-            <line x1="-10" y1="6" x2="10" y2="6" stroke="#F97316" stroke-width="1.6"/>
-          </g>
-          <text x="260" y="146" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Direction</text>
-        </g>
-
-        <!-- Node 2: Enseignants (top-right) — clean person icon -->
-        <g>
-          <circle class="d-node-ring b2" cx="415" cy="197" r="40" fill="none" stroke="#F97316" stroke-width="2"/>
-          <circle cx="415" cy="197" r="40" fill="white" stroke="rgba(249,115,22,.2)" stroke-width="1.5"/>
-          <g transform="translate(415,197)">
-            <circle cx="0" cy="-8" r="6" stroke="#F97316" stroke-width="1.6" fill="none"/>
-            <path d="M-10 10 C-10 2, 10 2, 10 10" stroke="#F97316" stroke-width="1.6" fill="none"/>
-          </g>
-          <text x="415" y="261" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Enseignants</text>
-        </g>
-
-        <!-- Node 3: Élèves (bottom-right) — clean open book icon -->
-        <g>
-          <circle class="d-node-ring b3" cx="367" cy="393" r="40" fill="none" stroke="#F97316" stroke-width="2"/>
-          <circle cx="367" cy="393" r="40" fill="white" stroke="rgba(249,115,22,.2)" stroke-width="1.5"/>
-          <g transform="translate(367,393)">
-            <path d="M0,-10 L-12,-6 L-12,10 L0,6 L12,10 L12,-6 Z" stroke="#F97316" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
-            <line x1="0" y1="-10" x2="0" y2="6" stroke="#F97316" stroke-width="1.6"/>
-          </g>
-          <text x="367" y="457" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Élèves</text>
-        </g>
-
-        <!-- Node 4: Parents (bottom-left) — clean shield/heart icon -->
-        <g>
-          <circle class="d-node-ring b4" cx="153" cy="393" r="40" fill="none" stroke="#F97316" stroke-width="2"/>
-          <circle cx="153" cy="393" r="40" fill="white" stroke="rgba(249,115,22,.2)" stroke-width="1.5"/>
-          <g transform="translate(153,393)">
-            <path d="M0,-12 C-6,-12 -12,-8 -12,-2 C-12,6 0,12 0,12 C0,12 12,6 12,-2 C12,-8 6,-12 0,-12Z" stroke="#F97316" stroke-width="1.6" fill="none"/>
-          </g>
-          <text x="153" y="457" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Parents</text>
-        </g>
-
-        <!-- Node 5: Administration (top-left) — clean clipboard icon -->
-        <g>
-          <circle class="d-node-ring b5" cx="105" cy="197" r="40" fill="none" stroke="#F97316" stroke-width="2"/>
-          <circle cx="105" cy="197" r="40" fill="white" stroke="rgba(249,115,22,.2)" stroke-width="1.5"/>
-          <g transform="translate(105,197)">
-            <rect x="-8" y="-10" width="16" height="22" rx="2" stroke="#F97316" stroke-width="1.6" fill="none"/>
-            <rect x="-4" y="-13" width="8" height="5" rx="1" stroke="#F97316" stroke-width="1.4" fill="white"/>
-            <line x1="-4" y1="0" x2="4" y2="0" stroke="#F97316" stroke-width="1.2"/>
-            <line x1="-4" y1="4" x2="4" y2="4" stroke="#F97316" stroke-width="1.2"/>
-            <line x1="-4" y1="8" x2="2" y2="8" stroke="#F97316" stroke-width="1.2"/>
-          </g>
-          <text x="105" y="261" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="12" fill="#455070">Administration</text>
-        </g>
-      </svg>
+    <div class="hero__video reveal reveal-d1" style="display: flex; justify-content: center; align-items: center; width: 100%; margin: 0 auto; position: relative;">
+      <video src="presentation.mp4" autoplay="" loop="" muted="" playsinline="" style="width: 100%; border-radius: 16px; box-shadow: 0 24px 48px rgba(9, 17, 30, 0.15); border: 1px solid var(--border-l); background: #000; aspect-ratio: 16/9; object-fit: cover;"></video>
     </div>
   </div>
 </section>
-
-<div class="video-modal" id="vidModal">
-  <div class="video-container">
-    <div class="video-close" onclick="closeVideoModal()">Fermer <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
-    <div class="video-placeholder" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;">
-      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round" style="margin-bottom:16px"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-      <p style="color: rgba(255,255,255,0.6)">Lecteur Vidéo Placeholder</p>
-    </div>
-  </div>
-</div>
 
 <section class="vision" id="vision">
   <div class="container vision__grid">
@@ -462,67 +385,68 @@ ul { list-style: none; }
     </div>
     <div class="reveal reveal-d2">
       <div class="vision__accent"></div>
-      <div class="vision__quote">Le logiciel doit s'adapter à l'école, jamais l'inverse.</div>
+      <div class="vision__quote" data-i18n="Every school is unique.<br>Its system should be too.">Le logiciel doit s'adapter à l'école, jamais l'inverse.</div>
       <div class="vision__text">
-        <p>Votre établissement possède ses méthodes de gestion, ses habitudes administratives, sa culture pédagogique. Imposer une plateforme standardisée revient à nier cette singularité.</p>
-        <p>EDZ Smart System prend le chemin inverse. Nous cartographions vos processus et concevons un système qui parle le langage exact de vos équipes. Le résultat : un outil adopté sans friction.</p>
+        <p data-i18n="Software must adapt to the school, never the reverse. We map your management methods, internal culture, and spaces — then we build the ecosystem tailored for you.">Votre établissement possède ses méthodes de gestion, ses habitudes administratives, sa culture pédagogique. Imposer une plateforme standardisée revient à nier cette singularité.</p>
+        <p data-i18n="We deliver robust screens equipped with software that thinks like you.">EDZ Smart System prend le chemin inverse. Nous cartographions vos processus et concevons un système qui parle le langage exact de vos équipes. Le résultat : un outil adopté sans friction.</p>
       </div>
     </div>
   </div>
 </section>
 
+
 <section class="hardware" id="equipements">
   <div class="container">
     <div class="reveal" style="text-align: center;">
-      <div class="section-eyebrow">Équipements interactifs</div>
-      <h2 class="section-title" style="margin-bottom: 60px;">Des écrans à la bonne échelle.</h2>
+      <div class="section-eyebrow" data-i18n="Interactive Equipment">Équipements interactifs</div>
+      <h2 class="section-title" style="margin-bottom: 60px;" data-i18n="Screens at the right scale.">Des écrans à la bonne échelle.</h2>
     </div>
     
     <div class="hardware__grid">
       <div class="hw-features">
         <div class="hw-card reveal">
           <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"></path></svg></div>
-          <h3>Tailles sur mesure</h3>
-          <p>Du petit atelier à l'amphithéâtre, chaque écran est dimensionné pour s'intégrer parfaitement à la taille et à la configuration de votre espace pédagogique.</p>
+          <h3 data-i18n="Custom sizes">Tailles sur mesure</h3>
+          <p data-i18n="From small workshops to amphitheaters, each screen is sized to integrate perfectly with the size and layout of your educational space.">Du petit atelier à l'amphithéâtre, chaque écran est dimensionné pour s'intégrer parfaitement à la taille et à la configuration de votre espace pédagogique.</p>
         </div>
         <div class="hw-card reveal reveal-d1">
-          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg></div>
-          <h3>Flexibilité totale</h3>
-          <p>Nos écrans sont livrés sans système d'exploitation imposé, ce qui vous garantit une liberté totale de mise à jour et élimine toute obsolescence logicielle.</p>
+          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path></svg></div>
+          <h3 data-i18n="Total flexibility">Flexibilité totale</h3>
+          <p data-i18n="Our screens are delivered without an imposed operating system, which guarantees you total freedom of update and eliminates any software obsolescence.">Nos écrans sont livrés sans système d'exploitation imposé, ce qui vous garantit une liberté totale de mise à jour et élimine toute obsolescence logicielle.</p>
         </div>
         <div class="hw-card reveal reveal-d2">
-          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <h3>Protection renforcée</h3>
-          <p>Conçus pour résister aux chocs, aux projections et à l'usure quotidienne. Ces écrans sont taillés pour les exigences de la vie scolaire.</p>
+          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+          <h3 data-i18n="Reinforced protection">Protection renforcée</h3>
+          <p data-i18n="Designed to resist shocks, projections, and daily wear. These screens are built for the demands of school life.">Conçus pour résister aux chocs, aux projections et à l'usure quotidienne. Ces écrans sont taillés pour les exigences de la vie scolaire.</p>
         </div>
         <div class="hw-card reveal reveal-d3">
-          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-          <h3>Pose & maintenance</h3>
-          <p>Installation millimétrée par nos techniciens et maintenance réactive assurées par nos experts pour garantir un fonctionnement sans interruption.</p>
+          <div class="hw-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+          <h3 data-i18n="Installation &amp; maintenance">Pose &amp; maintenance</h3>
+          <p data-i18n="Millimeter installation by our technicians and reactive maintenance provided by our experts to guarantee uninterrupted operation.">Installation millimétrée par nos techniciens et maintenance réactive assurées par nos experts pour garantir un fonctionnement sans interruption.</p>
         </div>
       </div>
 
       <div class="dims-container reveal reveal-d2">
-        <p style="width: 100%; text-align: center; font-size: 14px; color: var(--text-3); margin-bottom: 12px; font-weight: 500;">Des formats adaptés à toutes vos salles.</p>
+        <p style="width: 100%; text-align: center; font-size: 14px; color: var(--text-3); margin-bottom: 12px; font-weight: 500;" data-i18n="Formats adapted to all your rooms.">Des formats adaptés à toutes vos salles.</p>
         <div class="dim-item">
           <div class="dim-screen" style="width: 112px; height: 63px; font-size: 13px;">EDZ</div>
           <div class="dim-line"></div>
-          <div class="dim-label">49"</div>
+          <div class="dim-label" data-i18n="49&quot;">49"</div>
         </div>
         <div class="dim-item">
           <div class="dim-screen" style="width: 128px; height: 72px; font-size: 15px;">EDZ</div>
           <div class="dim-line"></div>
-          <div class="dim-label">55"</div>
+          <div class="dim-label" data-i18n="55&quot;">55"</div>
         </div>
         <div class="dim-item">
           <div class="dim-screen" style="width: 144px; height: 81px; font-size: 17px;">EDZ</div>
           <div class="dim-line"></div>
-          <div class="dim-label">65"</div>
+          <div class="dim-label" data-i18n="65&quot;">65"</div>
         </div>
         <div class="dim-item">
           <div class="dim-screen" style="width: 176px; height: 99px; font-size: 21px;">EDZ</div>
           <div class="dim-line"></div>
-          <div class="dim-label">75"</div>
+          <div class="dim-label" data-i18n="75&quot;">75"</div>
         </div>
       </div>
     </div>
@@ -532,32 +456,32 @@ ul { list-style: none; }
 <section class="modules" id="logiciel">
   <div class="container">
     <div class="reveal" style="text-align: center;">
-      <div class="section-eyebrow" style="color: var(--brand-l);">Logiciel sur mesure</div>
-      <h2 class="section-title">Quatre espaces. Codés pour vous.</h2>
+      <div class="section-eyebrow" style="color: var(--brand-l);" data-i18n="Custom software">Logiciel sur mesure</div>
+      <h2 class="section-title" data-i18n="Four spaces. Coded for you.">Quatre espaces. Codés pour vous.</h2>
     </div>
     
     <div class="mod-grid">
       <div class="mod-card reveal">
         <div class="mod-text">
-          <h3>Direction & Admin</h3>
-          <p>Un ERP sculpté sur vos processus. Centralisez l'administration : tableaux de bord alignés sur vos KPIs et facturation.</p>
+          <h3 data-i18n="Management &amp; Admin">Direction &amp; Admin</h3>
+          <p data-i18n="An ERP sculpted on your processes. Centralize administration: dashboards aligned with your KPIs and billing.">Un ERP sculpté sur vos processus. Centralisez l'administration : tableaux de bord alignés sur vos KPIs et facturation.</p>
         </div>
         <div class="mockup-window">
           <div class="mockup-header"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
           <div class="mockup-body">
             <svg viewBox="0 0 200 100" fill="none" style="width:100%; height:100%;">
               <defs>
-                <clipPath id="chart-clip"><rect x="70" y="30" width="100" height="40" rx="2"/></clipPath>
+                <clipPath id="chart-clip"><rect x="70" y="30" width="100" height="40" rx="2"></rect></clipPath>
               </defs>
-              <rect x="20" y="20" width="160" height="60" rx="4" fill="rgba(255,255,255,0.03)" />
-              <rect x="30" y="30" width="30" height="40" rx="2" fill="rgba(249,115,22,0.2)" stroke="#F97316"/>
-              <rect x="70" y="30" width="100" height="40" rx="2" fill="rgba(255,255,255,0.05)"/>
+              <rect x="20" y="20" width="160" height="60" rx="4" fill="rgba(255,255,255,0.03)"></rect>
+              <rect x="30" y="30" width="30" height="40" rx="2" fill="rgba(249,115,22,0.2)" stroke="#F97316"></rect>
+              <rect x="70" y="30" width="100" height="40" rx="2" fill="rgba(255,255,255,0.05)"></rect>
               
               <g clip-path="url(#chart-clip)">
-                <rect class="chart-bar cb-1" x="80" y="45" width="12" height="20" rx="2" fill="#EA580C"/>
-                <rect class="chart-bar cb-2" x="100" y="35" width="12" height="30" rx="2" fill="#F97316"/>
-                <rect class="chart-bar cb-3" x="120" y="50" width="12" height="15" rx="2" fill="#EA580C"/>
-                <rect class="chart-bar cb-4" x="140" y="30" width="12" height="35" rx="2" fill="#F97316"/>
+                <rect class="chart-bar cb-1" x="80" y="45" width="12" height="20" rx="2" fill="#EA580C"></rect>
+                <rect class="chart-bar cb-2" x="100" y="35" width="12" height="30" rx="2" fill="#F97316"></rect>
+                <rect class="chart-bar cb-3" x="120" y="50" width="12" height="15" rx="2" fill="#EA580C"></rect>
+                <rect class="chart-bar cb-4" x="140" y="30" width="12" height="35" rx="2" fill="#F97316"></rect>
               </g>
             </svg>
           </div>
@@ -566,21 +490,21 @@ ul { list-style: none; }
 
       <div class="mod-card reveal reveal-d1">
         <div class="mod-text">
-          <h3>Espace Enseignants</h3>
-          <p>Cahier de texte numérique, évaluations et suivi adaptés aux grilles méthodologiques de chaque enseignant.</p>
+          <h3 data-i18n="Teachers">Espace Enseignants</h3>
+          <p data-i18n="Digital planner, simplified grading, and one-click resource sharing. A tool that frees up teaching time.">Cahier de texte numérique, évaluations et suivi adaptés aux grilles méthodologiques de chaque enseignant.</p>
         </div>
         <div class="mockup-window">
           <div class="mockup-header"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
           <div class="mockup-body">
             <svg viewBox="0 0 200 100" fill="none" style="width:100%; height:100%;">
-              <rect x="30" y="20" width="140" height="60" rx="4" fill="rgba(255,255,255,0.03)" />
-              <rect x="45" y="35" width="90" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
-              <rect x="45" y="50" width="70" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
-              <rect x="45" y="65" width="80" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+              <rect x="30" y="20" width="140" height="60" rx="4" fill="rgba(255,255,255,0.03)"></rect>
+              <rect x="45" y="35" width="90" height="4" rx="2" fill="rgba(255,255,255,0.1)"></rect>
+              <rect x="45" y="50" width="70" height="4" rx="2" fill="rgba(255,255,255,0.1)"></rect>
+              <rect x="45" y="65" width="80" height="4" rx="2" fill="rgba(255,255,255,0.1)"></rect>
               
-              <path class="grade-check gc-1" d="M145 33 l 4 4 l 8 -8" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <path class="grade-check gc-2" d="M145 48 l 4 4 l 8 -8" stroke="#F97316" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <path class="grade-check gc-3" d="M145 63 l 4 4 l 8 -8" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path class="grade-check gc-1" d="M145 33 l 4 4 l 8 -8" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+              <path class="grade-check gc-2" d="M145 48 l 4 4 l 8 -8" stroke="#F97316" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+              <path class="grade-check gc-3" d="M145 63 l 4 4 l 8 -8" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
             </svg>
           </div>
         </div>
@@ -588,20 +512,20 @@ ul { list-style: none; }
 
       <div class="mod-card reveal reveal-d2">
         <div class="mod-text">
-          <h3>Élèves & Parents</h3>
-          <p>Un pont de confiance sécurisé. Portail parent transparent pour le suivi et la communication fluide avec l'école.</p>
+          <h3 data-i18n="Students &amp; Parents">Élèves &amp; Parents</h3>
+          <p data-i18n="A secure bridge of trust. Transparent parent portal for tracking and fluid communication with the school.">Un pont de confiance sécurisé. Portail parent transparent pour le suivi et la communication fluide avec l'école.</p>
         </div>
         <div class="mockup-window">
           <div class="mockup-header"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
           <div class="mockup-body">
             <svg viewBox="0 0 200 100" fill="none" style="width:100%; height:100%;">
-              <circle cx="50" cy="40" r="10" fill="rgba(249,115,22,0.2)" stroke="#F97316" stroke-width="2"/>
-              <path d="M 30 80 C 30 60, 70 60, 70 80" fill="rgba(249,115,22,0.1)" stroke="#F97316" stroke-width="2"/>
+              <circle cx="50" cy="40" r="10" fill="rgba(249,115,22,0.2)" stroke="#F97316" stroke-width="2"></circle>
+              <path d="M 30 80 C 30 60, 70 60, 70 80" fill="rgba(249,115,22,0.1)" stroke="#F97316" stroke-width="2"></path>
               
-              <circle cx="150" cy="50" r="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
-              <path d="M 135 80 C 135 65, 165 65, 165 80" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              <circle cx="150" cy="50" r="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="2"></circle>
+              <path d="M 135 80 C 135 65, 165 65, 165 80" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.2)" stroke-width="2"></path>
               
-              <path class="bridge-line" d="M 65 65 Q 100 50 138 65" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" filter="drop-shadow(0 0 3px rgba(249,115,22,0.6))"/>
+              <path class="bridge-line" d="M 65 65 Q 100 50 138 65" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" filter="drop-shadow(0 0 3px rgba(249,115,22,0.6))"></path>
             </svg>
           </div>
         </div>
@@ -609,8 +533,8 @@ ul { list-style: none; }
 
       <div class="mod-card reveal reveal-d3">
         <div class="mod-text">
-          <h3>Immersion & Labos</h3>
-          <p>Contenus interactifs, présentations 3D et laboratoires virtuels pour un apprentissage expérientiel sans risque.</p>
+          <h3 data-i18n="Immersion &amp; Labs">Immersion &amp; Labos</h3>
+          <p data-i18n="Interactive content, 3D presentations, and virtual labs for risk-free experiential learning.">Contenus interactifs, présentations 3D et laboratoires virtuels pour un apprentissage expérientiel sans risque.</p>
         </div>
         <div class="mockup-window">
           <div class="mockup-header"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
@@ -630,12 +554,46 @@ ul { list-style: none; }
   </div>
 </section>
 
+<section class="preuve" id="preuve" style="padding: var(--section-v) 0; background: var(--bg);">
+  <div class="container">
+    <div class="reveal" style="text-align: center;">
+      <div class="section-eyebrow" data-i18n="The Proof">La preuve</div>
+      <h2 class="section-title" data-i18n="What EDZ has already built for education.">Ce qu'EDZ a déjà construit pour l'éducation.</h2>
+      <p class="section-desc" style="margin: 0 auto;" data-i18n="Hardware is not enough. Here are the software solutions we have designed and run on our screens.">Le matériel ne suffit pas. Voici les logiciels que nous avons conçus et que nous faisons tourner sur nos écrans.</p>
+    </div>
+    
+    <div class="proof-grid reveal reveal-d1">
+      <div class="proof-card">
+        <div class="proof-logo">
+          <img src="wajibet-logo.png" alt="Wajibet" onerror="this.style.display='none'">
+          <span class="logo-text">Wajibet</span>
+        </div>
+        <p data-i18n="Interactive educational games designed for the classroom — learning through play on a touch screen.">Jeux éducatifs interactifs conçus pour la classe — apprentissage par le jeu, sur écran tactile.</p>
+        <a class="proof-link" href="https://wajibet.com" target="_blank" rel="noopener" data-i18n="View site <svg viewBox=&quot;0 0 24 24&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;><path d=&quot;M5 12h14M12 5l7 7-7 7&quot;/></svg>">
+          Voir le site <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </a>
+      </div>
+      
+      <div class="proof-card">
+        <div class="proof-logo">
+          <img src="directis360-logo.png" alt="Directis360" onerror="this.style.display='none'">
+          <span class="logo-text">Directis360</span>
+        </div>
+        <p data-i18n="Complete school management — from enrollment to report cards, for admin and families alike.">Gestion scolaire complète — de l'inscription au bulletin, pour la direction comme pour les familles.</p>
+        <a class="proof-link" href="https://directis360.com" target="_blank" rel="noopener" data-i18n="View site <svg viewBox=&quot;0 0 24 24&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;><path d=&quot;M5 12h14M12 5l7 7-7 7&quot;/></svg>">
+          Voir le site <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="process" id="methode">
   <div class="container">
     <div class="reveal">
-      <div class="section-eyebrow">Notre méthode</div>
-      <h2 class="section-title">Un partenariat, pas une installation.</h2>
-      <p class="section-desc">Nous co-construisons votre système, à votre rythme, selon vos exigences.</p>
+      <div class="section-eyebrow" data-i18n="Our Method">Notre méthode</div>
+      <h2 class="section-title" data-i18n="A partnership, not an installation.">Un partenariat, pas une installation.</h2>
+      <p class="section-desc" data-i18n="We co-build your system, at your pace, according to your requirements.">Nous co-construisons votre système, à votre rythme, selon vos exigences.</p>
     </div>
     
     <div class="process__steps">
@@ -648,32 +606,32 @@ ul { list-style: none; }
           <span class="p-step__num">01</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         </div>
-        <h4 class="p-step__title">Immersion</h4>
-        <p class="p-step__desc">Étude de vos méthodes et culture.</p>
+        <h4 class="p-step__title" data-i18n="Immersion">Immersion</h4>
+        <p class="p-step__desc" data-i18n="Study of your methods and culture.">Étude de vos méthodes et culture.</p>
       </div>
       <div class="p-step reveal reveal-d1">
         <div class="p-step__dot">
           <span class="p-step__num">02</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"></circle><circle cx="15" cy="15" r="6"></circle></svg>
         </div>
-        <h4 class="p-step__title">Co-design</h4>
-        <p class="p-step__desc">Ateliers de validation de l'interface.</p>
+        <h4 class="p-step__title" data-i18n="Co-design">Co-design</h4>
+        <p class="p-step__desc" data-i18n="Interface validation workshops.">Ateliers de validation de l'interface.</p>
       </div>
       <div class="p-step reveal reveal-d2">
         <div class="p-step__dot">
           <span class="p-step__num">03</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 9-9 9 9 0 0 1-9 9z"></path><path d="M9 15v-3"></path></svg>
         </div>
-        <h4 class="p-step__title">Déploiement</h4>
-        <p class="p-step__desc">Installation et formation guidée.</p>
+        <h4 class="p-step__title" data-i18n="Deployment">Déploiement</h4>
+        <p class="p-step__desc" data-i18n="Guided installation and training.">Installation et formation guidée.</p>
       </div>
       <div class="p-step reveal reveal-d3">
         <div class="p-step__dot">
           <span class="p-step__num">04</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
         </div>
-        <h4 class="p-step__title">Évolution</h4>
-        <p class="p-step__desc">Écoute permanente pour grandir.</p>
+        <h4 class="p-step__title" data-i18n="Evolution">Évolution</h4>
+        <p class="p-step__desc" data-i18n="Continuous listening to grow together.">Écoute permanente pour grandir.</p>
       </div>
     </div>
   </div>
@@ -682,8 +640,8 @@ ul { list-style: none; }
 <section class="contact" id="contact">
   <div class="container">
     <div class="contact__header reveal">
-      <div class="section-eyebrow">Étude personnalisée gratuite</div>
-      <h2 class="section-title">Commençons par votre école.</h2>
+      <div class="section-eyebrow" data-i18n="Free Custom Study">Étude personnalisée gratuite</div>
+      <h2 class="section-title" data-i18n="Let's start with your school.">Commençons par votre école.</h2>
     </div>
 
     <div class="cta-container">
@@ -700,106 +658,115 @@ ul { list-style: none; }
         </div>
 
         <div class="wiz-step is-active" data-step="1">
-          <div class="wiz-question">Type d'établissement ?</div>
+          <div class="wiz-question" data-i18n="What type of institution do you manage?">Type d'établissement ?</div>
           <div class="wiz-options">
             <div class="wiz-option" onclick="pickOption(1,'type','Primaire',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
-              <div><div class="wiz-option-label">École Primaire</div></div>
+              <div><div class="wiz-option-label" data-i18n="Primary School">École Primaire</div></div>
             </div>
             <div class="wiz-option" onclick="pickOption(1,'type','Lycée',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path></svg></div>
-              <div><div class="wiz-option-label">Collège / Lycée</div></div>
+              <div><div class="wiz-option-label" data-i18n="Middle / High School">Collège / Lycée</div></div>
             </div>
             <div class="wiz-option" onclick="pickOption(1,'type','Crèche',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path></svg></div>
-              <div><div class="wiz-option-label">Crèche / Présco</div></div>
+              <div><div class="wiz-option-label" data-i18n="Daycare / Kindergarten">Crèche / Présco</div></div>
             </div>
             <div class="wiz-option" onclick="pickOption(1,'type','Formation',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
-              <div><div class="wiz-option-label">Centre Formation</div></div>
+              <div><div class="wiz-option-label" data-i18n="Training Center / Other">Centre Formation</div></div>
             </div>
           </div>
         </div>
 
         <div class="wiz-step" data-step="2">
-          <div class="wiz-question">Taille de l'établissement ?</div>
+          <div class="wiz-question" data-i18n="What is the main need?">Taille de l'établissement ?</div>
           <div class="wiz-options">
             <div class="wiz-option" onclick="pickOption(2,'size','S',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle></svg></div>
-              <div><div class="wiz-option-label">< 100 élèves</div></div>
+              <div><div class="wiz-option-label" data-i18n="Custom Software">&lt; 100 élèves</div></div>
             </div>
             <div class="wiz-option" onclick="pickOption(2,'size','M',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
-              <div><div class="wiz-option-label">100 à 300</div></div>
+              <div><div class="wiz-option-label" data-i18n="Interactive Screens">100 à 300</div></div>
             </div>
             <div class="wiz-option" onclick="pickOption(2,'size','L',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></div>
-              <div><div class="wiz-option-label">300 à 600</div></div>
+              <div><div class="wiz-option-label" data-i18n="Complete Ecosystem">300 à 600</div></div>
             </div>
             <div class="wiz-option" onclick="pickOption(2,'size','XL',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
-              <div><div class="wiz-option-label">> 600 élèves</div></div>
+              <div><div class="wiz-option-label" data-i18n="Admin Management">&gt; 600 élèves</div></div>
             </div>
           </div>
-          <div class="wiz-nav"><button class="btn-back" onclick="goStep(1)">← Retour</button></div>
+          <div class="wiz-nav"><button class="btn-back" onclick="goStep(1)" data-i18n="&amp;larr; Back">← Retour</button></div>
         </div>
 
         <div class="wiz-step" data-step="3">
-          <div class="wiz-question">Votre défi principal ?</div>
+          <div class="wiz-question" data-i18n="Your main challenge?">Votre défi principal ?</div>
           <div class="wiz-options">
-            <div class="wiz-option" onclick="pickOption(3,'challenge','Admin',false,this)">
+            <div class="wiz-option" onclick="pickOption(3,'challenge','Admin',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
-              <div><div class="wiz-option-label">Gestion Admin</div></div>
+              <div><div class="wiz-option-label" data-i18n="Parents Link">Gestion Admin</div></div>
             </div>
-            <div class="wiz-option" onclick="pickOption(3,'challenge','Parents',false,this)">
+            <div class="wiz-option" onclick="pickOption(3,'challenge','Parents',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
-              <div><div class="wiz-option-label">Lien Parents</div></div>
+              <div><div class="wiz-option-label" data-i18n="Pedagogy">Lien Parents</div></div>
             </div>
-            <div class="wiz-option" onclick="pickOption(3,'challenge','Pedago',false,this)">
+            <div class="wiz-option" onclick="pickOption(3,'challenge','Pedago',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path></svg></div>
-              <div><div class="wiz-option-label">Pédagogie</div></div>
+              <div><div class="wiz-option-label" data-i18n="Centralization">Pédagogie</div></div>
             </div>
-            <div class="wiz-option" onclick="pickOption(3,'challenge','All',false,this)">
+            <div class="wiz-option" onclick="pickOption(3,'challenge','All',true,this)">
               <div class="wiz-option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
               <div><div class="wiz-option-label">Centralisation</div></div>
             </div>
           </div>
           <div class="wiz-nav">
-            <button class="btn-back" onclick="goStep(2)">← Retour</button>
-            <button class="btn-primary" onclick="tryStep4()" style="padding: 10px 20px;">Continuer</button>
+            <button class="btn-back" onclick="goStep(2)" data-i18n="&amp;larr; Back">← Retour</button>
+            <button class="btn-primary" onclick="tryStep4()" style="padding: 10px 20px;" data-i18n="Continue">Continuer</button>
           </div>
         </div>
 
         <div class="wiz-step" data-step="4">
-          <div class="wiz-question" style="margin-bottom: 24px;">Vos Coordonnées</div>
+          <div class="wiz-question" style="margin-bottom: 24px;" data-i18n="Where to send the study?">Vos Coordonnées</div>
           <div class="input-grid">
-            <div class="input-field"><label>Nom complet</label><input type="text" id="f-name" required placeholder="Karim B."></div>
-            <div class="input-field"><label>Établissement</label><input type="text" id="f-school" required placeholder="École..."></div>
-            <div class="input-field"><label>Téléphone</label><input type="tel" id="f-phone" required placeholder="0550 XX XX"></div>
-            <div class="input-field"><label>Ville</label><input type="text" id="f-city" required placeholder="Biskra"></div>
+            <div class="input-field">
+              <label data-i18n="t_name">Nom & Prénom</label>
+              <input type="text" id="f-name" required="" placeholder="John Doe">
+            </div>
+            <div class="input-field">
+              <label data-i18n="t_school">Nom de l'école</label>
+              <input type="text" id="f-school" required="" placeholder="École Alpha">
+            </div>
+            <div class="input-field">
+              <label data-i18n="t_phone">Téléphone</label>
+              <input type="tel" id="f-phone" required="" placeholder="+213 XX XX XX XX">
+            </div>
+            <div class="input-field"><label data-i18n="t_city">Ville</label><input type="text" id="f-city" required="" placeholder="Biskra"></div>
           </div>
           <div class="wiz-nav">
-            <button class="btn-back" onclick="goStep(3)">← Retour</button>
-            <button class="btn-primary" onclick="submitWizard(event)" id="submitBtn">Lancer l'étude</button>
+            <button class="btn-back" onclick="goStep(3)" data-i18n="&amp;larr; Back">← Retour</button>
+            <button class="btn-primary" onclick="submitWizard(event)" id="submitBtn" data-i18n="Request Study">Lancer l'étude</button>
           </div>
         </div>
       </div>
 
       <div class="cta-side">
         <div>
-          <h3>Rejoignez la communauté</h3>
-          <p>Suivez le déploiement et découvrez le quotidien des écoles qui nous font déjà confiance.</p>
+          <h3 data-i18n="Join the community">Rejoignez la communauté</h3>
+          <p data-i18n="Follow the deployment and discover the daily life of schools that already trust us.">Suivez le déploiement et découvrez le quotidien des écoles qui nous font déjà confiance.</p>
           <div class="social-grid">
-            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg> Facebook</a>
-            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg> Instagram</a>
-            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77 0 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 000 12.68 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.53V6.76a4.85 4.85 0 01-1-.07z"/></svg> TikTok</a>
-            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn</a>
+            <a href="https://www.facebook.com/share/1BFgDXeeWR/?mibextid=wwXIfr" target="_blank" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg> Facebook</a>
+            <a href="https://www.instagram.com/edz.smart.system?igsh=MWkzdm54dWFneHh2aQ%3D%3D&amp;utm_source=qr" target="_blank" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"></circle></svg> Instagram</a>
+            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.77 0 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 000 12.68 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.53V6.76a4.85 4.85 0 01-1-.07z"></path></svg> TikTok</a>
+            <a href="#" class="social-link"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
           </div>
         </div>
         
-        <a href="https://wa.me/213550000000" target="_blank" class="trust-box" style="text-decoration: none; color: inherit;">
-          <div class="trust-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
-          <div><strong style="display:block; font-size: 14px; margin-bottom: 2px;">Échange immédiat ?</strong><span style="font-size: 13px; color: rgba(255,255,255,0.7);">Discutez avec nous sur WhatsApp.</span></div>
+        <a href="https://wa.me/213795544483" target="_blank" class="trust-box" style="text-decoration: none; color: inherit;">
+          <div class="trust-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg></div>
+          <div><strong style="display:block; font-size: 14px; margin-bottom: 2px;" data-i18n="Immediate chat?">Échange immédiat ?</strong><span style="font-size: 13px; color: rgba(255,255,255,0.7);" data-i18n="Chat with us on WhatsApp.">Discutez avec nous sur WhatsApp.</span></div>
         </a>
       </div>
     </div>
@@ -814,18 +781,19 @@ ul { list-style: none; }
         <img src="Logo.jpeg" alt="EDZ Logo" style="height: 36px; border-radius: 8px;">
         <span>Smart System</span>
       </div>
-      <p>&copy; 2026 EDZ Smart System.<br>L'exception éducative sur mesure.</p>
+      <p>© 2026 EDZ Smart System.<br>L'exception éducative sur mesure.</p>
     </div>
 
     <div class="footer__contact">
-      <h4>Contactez-nous</h4>
-      <p>
+      <h4 data-i18n="Contact us">Contactez-nous</h4>
+      <p data-i18n="<svg viewBox=&quot;0 0 24 24&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z&quot;></path><circle cx=&quot;12&quot; cy=&quot;10&quot; r=&quot;3&quot;></circle></svg>
+        Algiers, Algeria">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
         Alger, Algérie
       </p>
       <p>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-        +213 550 00 00 00
+        +213 795 54 44 83
       </p>
       <p>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
@@ -834,12 +802,12 @@ ul { list-style: none; }
     </div>
 
     <div class="footer__socials">
-      <h4>Suivez-nous</h4>
+      <h4 data-i18n="Follow us">Suivez-nous</h4>
       <div class="f-social-icons">
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        <a href="https://www.facebook.com/share/1BFgDXeeWR/?mibextid=wwXIfr" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg></a>
+        <a href="https://www.instagram.com/edz.smart.system?igsh=MWkzdm54dWFneHh2aQ%3D%3D&amp;utm_source=qr" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
+        <a href="https://wa.me/213795544483" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
       </div>
     </div>
 
@@ -847,9 +815,7 @@ ul { list-style: none; }
 </footer>
 
 <script>
-// Video Modal Logic
-function openVideoModal(vidId) { document.getElementById('vidModal').classList.add('active'); }
-function closeVideoModal() { document.getElementById('vidModal').classList.remove('active'); }
+
 
 // Compact Wizard Logic
 const wizData = {};
@@ -906,6 +872,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealEls.forEach(el => observer.observe(el));
 });
+</script>
+
+<script src="translations.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const langLinks = document.querySelectorAll('.nav__lang a');
+    const langs = ['fr', 'en', 'ar'];
+    let currentLang = 'fr';
+
+    langLinks.forEach((link, idx) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetLang = langs[idx];
+        if (targetLang === currentLang) return;
+        
+        langLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        currentLang = targetLang;
+
+        // RTL support
+        if (targetLang === 'ar') {
+          document.documentElement.setAttribute('dir', 'rtl');
+          document.documentElement.setAttribute('lang', 'ar');
+          // Add basic RTL styles
+          document.body.style.fontFamily = "'IBM Plex Sans Arabic', 'Inter', sans-serif";
+        } else {
+          document.documentElement.setAttribute('dir', 'ltr');
+          document.documentElement.setAttribute('lang', targetLang);
+          document.body.style.fontFamily = "'Inter', sans-serif";
+        }
+
+        // Update text
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (TRANSLATIONS[targetLang] && TRANSLATIONS[targetLang][key]) {
+            el.innerHTML = TRANSLATIONS[targetLang][key];
+          }
+        });
+      });
+    });
+  });
 </script>
 </body>
 </html>
